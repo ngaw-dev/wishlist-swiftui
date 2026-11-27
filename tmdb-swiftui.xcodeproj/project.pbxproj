@@ -22,16 +22,6 @@
 		5D4B2E6E30B54DCE00F6E9F3 /* Secrets.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Secrets.xcconfig; path = "tmdb-swiftui.xcodeproj/Secrets.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5D44BB0B30BA4A8E00620AAD /* Exceptions for "tmdb-swiftui" folder in "tmdb-swiftuiTests" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Models/MovieTest.swift,
-			);
-			target = 5D44BAF930BA451A00620AAD /* tmdb-swiftuiTests */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5D44BAFB30BA451A00620AAD /* tmdb-swiftuiTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -40,9 +30,6 @@
 		};
 		5D4B2E6230B54DCC00F6E9F3 /* tmdb-swiftui */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				5D44BB0B30BA4A8E00620AAD /* Exceptions for "tmdb-swiftui" folder in "tmdb-swiftuiTests" target */,
-			);
 			path = "tmdb-swiftui";
 			sourceTree = "<group>";
 		};
