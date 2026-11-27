@@ -6,20 +6,56 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		5D44BAFE30BA451A00620AAD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5D4B2E5830B54DCC00F6E9F3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5D4B2E5F30B54DCC00F6E9F3;
+			remoteInfo = "tmdb-swiftui";
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		5D44BAFA30BA451A00620AAD /* tmdb-swiftuiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "tmdb-swiftuiTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5D4B2E6030B54DCC00F6E9F3 /* tmdb-swiftui.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "tmdb-swiftui.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5D4B2E6E30B54DCE00F6E9F3 /* Secrets.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Secrets.xcconfig; path = "tmdb-swiftui.xcodeproj/Secrets.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5D44BB0B30BA4A8E00620AAD /* Exceptions for "tmdb-swiftui" folder in "tmdb-swiftuiTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/MovieTest.swift,
+			);
+			target = 5D44BAF930BA451A00620AAD /* tmdb-swiftuiTests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		5D44BAFB30BA451A00620AAD /* tmdb-swiftuiTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "tmdb-swiftuiTests";
+			sourceTree = "<group>";
+		};
 		5D4B2E6230B54DCC00F6E9F3 /* tmdb-swiftui */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5D44BB0B30BA4A8E00620AAD /* Exceptions for "tmdb-swiftui" folder in "tmdb-swiftuiTests" target */,
+			);
 			path = "tmdb-swiftui";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		5D44BAF730BA451A00620AAD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5D4B2E5D30B54DCC00F6E9F3 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -34,6 +70,7 @@
 			isa = PBXGroup;
 			children = (
 				5D4B2E6230B54DCC00F6E9F3 /* tmdb-swiftui */,
+				5D44BAFB30BA451A00620AAD /* tmdb-swiftuiTests */,
 				5D4B2E6130B54DCC00F6E9F3 /* Products */,
 				5DE7A05030B6E0FD008BFDDE /* Recovered References */,
 			);
@@ -43,6 +80,7 @@
 			isa = PBXGroup;
 			children = (
 				5D4B2E6030B54DCC00F6E9F3 /* tmdb-swiftui.app */,
+				5D44BAFA30BA451A00620AAD /* tmdb-swiftuiTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -58,6 +96,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5D44BAF930BA451A00620AAD /* tmdb-swiftuiTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5D44BB0030BA451A00620AAD /* Build configuration list for PBXNativeTarget "tmdb-swiftuiTests" */;
+			buildPhases = (
+				5D44BAF630BA451A00620AAD /* Sources */,
+				5D44BAF730BA451A00620AAD /* Frameworks */,
+				5D44BAF830BA451A00620AAD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5D44BAFF30BA451A00620AAD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5D44BAFB30BA451A00620AAD /* tmdb-swiftuiTests */,
+			);
+			name = "tmdb-swiftuiTests";
+			packageProductDependencies = (
+			);
+			productName = "tmdb-swiftuiTests";
+			productReference = 5D44BAFA30BA451A00620AAD /* tmdb-swiftuiTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		5D4B2E5F30B54DCC00F6E9F3 /* tmdb-swiftui */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5D4B2E6B30B54DCE00F6E9F3 /* Build configuration list for PBXNativeTarget "tmdb-swiftui" */;
@@ -90,6 +151,10 @@
 				LastSwiftUpdateCheck = 2630;
 				LastUpgradeCheck = 2630;
 				TargetAttributes = {
+					5D44BAF930BA451A00620AAD = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 5D4B2E5F30B54DCC00F6E9F3;
+					};
 					5D4B2E5F30B54DCC00F6E9F3 = {
 						CreatedOnToolsVersion = 26.3;
 					};
@@ -110,11 +175,19 @@
 			projectRoot = "";
 			targets = (
 				5D4B2E5F30B54DCC00F6E9F3 /* tmdb-swiftui */,
+				5D44BAF930BA451A00620AAD /* tmdb-swiftuiTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		5D44BAF830BA451A00620AAD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5D4B2E5E30B54DCC00F6E9F3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -125,6 +198,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		5D44BAF630BA451A00620AAD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5D4B2E5C30B54DCC00F6E9F3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -134,7 +214,55 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		5D44BAFF30BA451A00620AAD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5D4B2E5F30B54DCC00F6E9F3 /* tmdb-swiftui */;
+			targetProxy = 5D44BAFE30BA451A00620AAD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		5D44BB0130BA451A00620AAD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "nz.co.amol.tmdb-swiftuiTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tmdb-swiftui.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tmdb-swiftui";
+			};
+			name = Debug;
+		};
+		5D44BB0230BA451A00620AAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "nz.co.amol.tmdb-swiftuiTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tmdb-swiftui.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tmdb-swiftui";
+			};
+			name = Release;
+		};
 		5D4B2E6930B54DCE00F6E9F3 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -323,6 +451,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5D44BB0030BA451A00620AAD /* Build configuration list for PBXNativeTarget "tmdb-swiftuiTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D44BB0130BA451A00620AAD /* Debug */,
+				5D44BB0230BA451A00620AAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		5D4B2E5B30B54DCC00F6E9F3 /* Build configuration list for PBXProject "tmdb-swiftui" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
