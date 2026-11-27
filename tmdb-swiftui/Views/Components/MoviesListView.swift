@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MoviesListView: View {
     let movies: [Movie]
+    var loadMore: ((Movie) -> Void)?
 
     var body: some View {
         List(movies) { movie in
@@ -15,6 +16,11 @@ struct MoviesListView: View {
 //                Text("poster")
 //                Text("genreIds")
 //                Text("releaseDate")
+            }
+            // Prefetch trigger: fires as the last row appears, before the
+            // user hits the bottom of the list.
+            .onAppear {
+                loadMore?(movie)
             }
         }
     }

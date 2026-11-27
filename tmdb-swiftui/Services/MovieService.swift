@@ -1,7 +1,7 @@
 import Foundation
 
 protocol MovieServiceProtocol {
-    func fetchMovies() async throws -> [Movie]
+    func fetchMovies(page: Int) async throws -> MoviesListResult
 }
 
 struct MovieService: MovieServiceProtocol {
@@ -11,13 +11,14 @@ struct MovieService: MovieServiceProtocol {
         client = ApiClient()
     }
 
-    func fetchMovies() async throws -> [Movie] {
-        try await client.execute(apiUrl: "/trending/movie/day", as: MoviesListResult.self).results
+    func fetchMovies(page: Int) async throws -> MoviesListResult {
+        try await client.execute(apiUrl: "/trending/movie/day?page=\(page)", as: MoviesListResult.self)
     }
 }
 
 struct MockMovieService: MovieServiceProtocol {
-    func fetchMovies() async throws -> [Movie] {
-        return Movie.mockMovies
+    func fetchMovies(page: Int) async throws -> MoviesListResult {
+        // Single mock page so previews exercise the "no more pages" path.
+        MoviesListResult(page: 1, totalPages: 1, results: Movie.mockMovies)
     }
 }

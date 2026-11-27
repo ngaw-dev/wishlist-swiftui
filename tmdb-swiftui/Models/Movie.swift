@@ -9,6 +9,8 @@ struct Movie: Codable, Identifiable {
 }
 
 struct MoviesListResult: Codable {
+    let page: Int
+    let totalPages: Int
     let results: [Movie]
 }
 
