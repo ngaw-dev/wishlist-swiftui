@@ -42,7 +42,10 @@ final class MoviesViewModel {
 
         do {
             let result = try await service.fetchMovies(page: currentPage + 1)
-            movies.append(contentsOf: result.results)
+            // TMDB trending can repeat a movie across pages; keep IDs unique
+            // or ForEach renders duplicates with undefined behavior.
+            let knownIds = Set(movies.map(\.id))
+            movies.append(contentsOf: result.results.filter { !knownIds.contains($0.id) })
             currentPage = result.page
             totalPages = result.totalPages
             loadingState = .loaded(movies)
