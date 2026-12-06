@@ -1,8 +1,35 @@
+// tmdb-swiftui/Views/SearchView.swift
 import SwiftUI
 
 struct SearchView: View {
+    @State private var search: String = ""
+
     var body: some View {
-        Text("Search")
+        VStack(spacing: 0) {
+            // Search field pinned to the top of the screen.
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(.secondary)
+                TextField("Search movies", text: $search)
+                    .textInputAutocapitalization(.never)
+                    .disableAutocorrection(true)
+                    .onSubmit {
+                        // TODO: wire SearchViewModel.loadResults(searchTerm:) here
+                    }
+                if !search.isEmpty {
+                    Button {
+                        search = ""
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .padding(10)
+            .background(.bar, in: .rect(cornerRadius: 10))
+
+            Spacer()
+        }
     }
 }
 
