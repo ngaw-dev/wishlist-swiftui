@@ -18,9 +18,7 @@ struct FavouriteView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            // A Set has no stable order, so List can't consume it directly.
-            // Sorting by id converts it to an ordered RandomAccessCollection.
-            List(favourites.favouriteMovies.sorted { $0.id < $1.id }) { movie in
+            List(favourites.favouriteMovies) { movie in
                 FavouriteMovieRow(movie: movie)
             }
             .listStyle(.plain)

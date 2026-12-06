@@ -1,9 +1,10 @@
+// tmdb-swiftui/ViewModels/FavouriteViewModel.swift
 import Foundation
 
 @Observable
 final class FavouriteViewModel {
-    private(set) var favouriteMovies: Set<Movie> = []
-    private let storageKey = "favourites"
+    private(set) var favouriteMovies: [Movie] = []
+    private let storageKey = "favourites-movies"
     private(set) var error: Bool = false
 
     init() {
@@ -11,14 +12,14 @@ final class FavouriteViewModel {
     }
 
     func isFavourite(_ movie: Movie) -> Bool {
-        favouriteMovies.contains(movie)
+        favouriteMovies.contains { $0.id == movie.id }
     }
 
     func toggleFavourite(_ movie: Movie) {
         if isFavourite(movie) {
-            favouriteMovies.remove(movie)
+            favouriteMovies.removeAll { $0.id == movie.id }
         } else {
-            favouriteMovies.insert(movie)
+            favouriteMovies.append(movie)
         }
 
         persist()
@@ -26,10 +27,10 @@ final class FavouriteViewModel {
 
     private func load() {
         guard let data = UserDefaults.standard.data(forKey: storageKey) else {
-            return // Nothing saved yet; keep the empty set.
+            return // Nothing saved yet; keep it empty.
         }
         do {
-            favouriteMovies = try JSONDecoder().decode(Set<Movie>.self, from: data)
+            favouriteMovies = try JSONDecoder().decode([Movie].self, from: data)
         } catch {
             self.error = true
             print("error in loading \(error)")
