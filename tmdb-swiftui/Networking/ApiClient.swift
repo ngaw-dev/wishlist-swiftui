@@ -30,7 +30,7 @@ struct ApiClient {
 
     func execute<Response: Decodable>(apiUrl: String, queryItems: [URLQueryItem] = [], as _: Response.Type) async throws -> Response {
         do {
-            guard let request = Self.getRequest(apiUrl: apiUrl) else {
+            guard let request = Self.getRequest(apiUrl: apiUrl, queryItems: queryItems) else {
                 throw ApiError.urlBuildingFailed
             }
 

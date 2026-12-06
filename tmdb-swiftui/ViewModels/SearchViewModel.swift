@@ -2,11 +2,11 @@ import Foundation
 
 @Observable
 final class SearchViewModel {
-    var loadingState = LoadingState<[Movie]> = .idle
+    var loadingState: LoadingState<[Movie]> = .idle
     var isLoading = false
     
     private var results: [Movie] = []
-    private var currentPage = 0
+    private var currentSearchTerm = ""
     private var totalPages = 1
     
     private let service: SearchServiceProtocol
@@ -16,7 +16,7 @@ final class SearchViewModel {
     }
     
     func loadResults(searchTerm: String) async {
-        guard currentPage == 0 else {
+        guard currentSearchTerm != searchTerm else {
             return
         }
         loadingState = .loading
@@ -24,9 +24,9 @@ final class SearchViewModel {
         do {
             let result = try await service.searchMovies(query: searchTerm)
             results = result.results
-            currentPage = result.page
+            currentSearchTerm = searchTerm
             totalPages = result.totalPages
-            loadingState = results.isEmpty ? .empty : .loaded(movies)
+            loadingState = results.isEmpty ? .empty : .loaded(results)
         } catch {
             handle(error)
         }
