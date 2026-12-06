@@ -26,6 +26,7 @@ final class FavouriteViewModel {
     
     private func load() {
         favouriteIds = Set(UserDefaults.standard.array(forKey: storageKey) as? [Int] ?? [])
+        print("DEBUG: \(favouriteIds)")
     }
 
     private func persist() {
