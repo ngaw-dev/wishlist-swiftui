@@ -17,7 +17,7 @@ struct MovieService: MovieServiceProtocol {
 }
 
 struct MockMovieService: MovieServiceProtocol {
-    func fetchMovies(page: Int) async throws -> MoviesListResult {
+    func fetchMovies(page _: Int) async throws -> MoviesListResult {
         // Single mock page so previews exercise the "no more pages" path.
         MoviesListResult(page: 1, totalPages: 1, results: Movie.mockMovies)
     }

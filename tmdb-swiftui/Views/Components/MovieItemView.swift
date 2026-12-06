@@ -9,7 +9,7 @@ import SwiftUI
 
 struct MovieItemView: View {
     let movie: Movie
-    
+
     var body: some View {
         Text(movie.title)
         AsyncImage(url: URL(string: "https://image.tmdb.org/t/p/w300\(movie.posterPath)")) { image in
@@ -18,7 +18,6 @@ struct MovieItemView: View {
             ProgressView()
         }
         .frame(width: 200, height: 200)
-
     }
 }
 

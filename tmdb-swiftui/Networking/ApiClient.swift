@@ -2,7 +2,7 @@ import Foundation
 
 struct ApiClient {
     var session: URLSession = .shared
-    var decoder: JSONDecoder = JSONDecoder()
+    var decoder: JSONDecoder = .init()
 
     static func getRequest(apiUrl: String) -> URLRequest? {
         guard let url = URL(string: "https://api.themoviedb.org/3/\(apiUrl)") else { return nil }
