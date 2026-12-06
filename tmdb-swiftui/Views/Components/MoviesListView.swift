@@ -3,6 +3,7 @@ import SwiftUI
 struct MoviesListView: View {
     let movies: [Movie]
     var loadMore: ((Movie) -> Void)?
+    let favourites:  Set<Int>
 
     @Namespace private var zoomNamespace
 
@@ -27,12 +28,13 @@ struct MoviesListView: View {
             }
             .navigationTitle("Movies")
             .navigationDestination(for: Movie.self) { movie in
-                MovieItemView(movie: movie, zoomNamespace: zoomNamespace)
+                MovieItemView(movie: movie, zoomNamespace: zoomNamespace, favourites: favourites)
             }
         }
     }
 }
 
 #Preview {
-    MoviesListView(movies: Movie.mockMovies)
+    MoviesListView(movies: Movie.mockMovies, favourites: [1])
 }
+

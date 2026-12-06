@@ -3,6 +3,7 @@ import SwiftUI
 struct MovieItemView: View {
     let movie: Movie
     var zoomNamespace: Namespace.ID
+    let favourites: FavouriteViewModel
 
     // IMDb brand yellow for accents
     private let imdbYellow = Color(red: 0.96, green: 0.77, blue: 0.09)
@@ -21,10 +22,10 @@ struct MovieItemView: View {
         .toolbar {
             // toolbar instead of a custom overlay so it sits in the nav bar
             Button {
-                isFavourite.toggle()
+                favourites.toggleFavourite(movie)
             } label: {
-                Image(systemName: isFavourite ? "heart.fill" : "heart")
-                    .foregroundStyle(isFavourite ? imdbYellow : .white)
+                Image(systemName: favourites.isFavourite(movie) ? "heart.fill" : "heart")
+                    .foregroundStyle(favourites.isFavourite(movie) ? imdbYellow : .white)
                     .symbolEffect(.bounce, value: isFavourite)
             }
         }
@@ -77,5 +78,5 @@ struct MovieItemView: View {
 }
 
 #Preview {
-    MovieItemView(movie: Movie.mockMovies[0], zoomNamespace: Namespace().wrappedValue)
+    MovieItemView(movie: Movie.mockMovies[0], zoomNamespace: Namespace().wrappedValue, favourites: FavouriteViewModel())
 }

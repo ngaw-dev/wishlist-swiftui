@@ -14,7 +14,7 @@ struct HomeView: View {
             case let .error(error):
                 ErrorView(error: error, retry: moviesViewModel.loadMovies)
             case let .loaded(list):
-                MoviesListView(movies: list) { movie in
+                MoviesListView(movies: list, favourites: favouritesViewModel) { movie in
                     Task {
                         await moviesViewModel.loadMoreMoviesIfNeeded(currentItem: movie)
                     }
