@@ -3,7 +3,7 @@ import SwiftUI
 
 struct FavouriteView: View {
     @State private var favourites = FavouriteViewModel()
-
+    @Namespace private var zoomNamespace
     var body: some View {
         // system navigation bars always inset the title, so a plain
         // header is used to keep it flush with the top of the page
@@ -18,10 +18,14 @@ struct FavouriteView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            List(favourites.favouriteMovies) { movie in
-                FavouriteMovieRow(movie: movie)
+            NavigationStack {
+                List(favourites.favouriteMovies) { movie in
+                    FavouriteMovieRow(movie: movie)
+                }
+                .navigationDestination(for: Movie.self) { movie in
+                    MovieItemView(movie: movie, zoomNamespace: zoomNamespace, favourites: favourites)
+                }
             }
-            .listStyle(.plain)
         }
     }
 }
