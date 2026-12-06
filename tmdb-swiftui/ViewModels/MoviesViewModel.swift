@@ -30,9 +30,9 @@ final class MoviesViewModel {
         }
     }
 
-    // Infinite scroll: called when the last row appears. Skips work while a
-    // page is already in flight, when we're on the last page, or when the
-    // initial load failed (retry owns that path).
+    /// Infinite scroll: called when the last row appears. Skips work while a
+    /// page is already in flight, when we're on the last page, or when the
+    /// initial load failed (retry owns that path).
     func loadMoreMoviesIfNeeded(currentItem movie: Movie) async {
         guard currentPage < totalPages, !isLoadingMore, case .loaded = loadingState,
               movies.last?.id == movie.id else { return }

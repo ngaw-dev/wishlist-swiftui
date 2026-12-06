@@ -7,10 +7,15 @@
 
 import Testing
 
+@testable import tmdb_swiftui
+
 struct tmdb_swiftuiTests {
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+    @Test func dateFormatConvertsISOToShortMonth() {
+        #expect(DateFormat.displayDate("2010-07-16") == "16 Jul 2010")
     }
 
+    @Test func dateFormatReturnsUnparsableInputAsIs() {
+        #expect(DateFormat.displayDate("") == "")
+    }
 }
