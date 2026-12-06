@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var moviesViewModel = MoviesViewModel(service: MovieService())
+    @State private var favouritesViewModel = FavouriteViewModel()
 
     var body: some View {
         Group {
