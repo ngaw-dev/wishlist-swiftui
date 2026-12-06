@@ -18,10 +18,12 @@ struct FavouriteView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            // IDs only for now: no stored Movie data, so resolve later via fetch-by-id
-            List(favourites.favouriteMovies) { movie in
-                Text("\(movie.title)")
+            // A Set has no stable order, so List can't consume it directly.
+            // Sorting by id converts it to an ordered RandomAccessCollection.
+            List(favourites.favouriteMovies.sorted { $0.id < $1.id }) { movie in
+                FavouriteMovieRow(movie: movie)
             }
+            .listStyle(.plain)
         }
     }
 }

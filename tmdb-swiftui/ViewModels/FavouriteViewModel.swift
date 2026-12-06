@@ -3,7 +3,7 @@ import Foundation
 @Observable
 final class FavouriteViewModel {
     private(set) var favouriteMovies: Set<Movie> = []
-    private let storageKey = "favouriteMovies"
+    private let storageKey = "favourites"
     private(set) var error: Bool = false
 
     init() {
@@ -45,5 +45,6 @@ final class FavouriteViewModel {
             self.error = true
             print("error in encoding \(error)")
         }
+        print("DEBUG: \(favouriteMovies)")
     }
 }
