@@ -5,6 +5,7 @@ struct SearchView: View {
     @State private var searchServiceViewModel = SearchViewModel(service: SearchService())
     @State private var search: String = ""
     @Namespace private var zoomNamespace
+    let favourites = FavouriteViewModel()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -46,10 +47,18 @@ struct SearchView: View {
                 ErrorView(error: error, retry: loadResults)
                 Spacer()
             case let .loaded(results):
-                List(results) { movie in
-                    MovieRow(movie: movie, zoomNamespace: zoomNamespace)
+                NavigationStack {
+                    List(results) { movie in
+                        NavigationLink(value: movie) {
+                            MovieRow(movie: movie, zoomNamespace: zoomNamespace)
+                        }
+                    }
+                    .listStyle(.plain)
+                    .navigationDestination(for: Movie.self) {
+                            movie in {
+                            MovieItemView(movie: movie, zoomNamespace: zoomNamespace, favourites: favourites)
+                    }
                 }
-                .listStyle(.plain)
             }
         }
     }
