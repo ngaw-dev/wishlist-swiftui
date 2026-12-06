@@ -7,6 +7,8 @@ struct MovieItemView: View {
     // IMDb brand yellow for accents
     private let imdbYellow = Color(red: 0.96, green: 0.77, blue: 0.09)
 
+    @State private var isFavourite = false
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -16,6 +18,16 @@ struct MovieItemView: View {
         }
         .ignoresSafeArea(edges: .top)
         .background(Color(uiColor: .systemBackground))
+        .toolbar {
+            // toolbar instead of a custom overlay so it sits in the nav bar
+            Button {
+                isFavourite.toggle()
+            } label: {
+                Image(systemName: isFavourite ? "heart.fill" : "heart")
+                    .foregroundStyle(isFavourite ? imdbYellow : .white)
+                    .symbolEffect(.bounce, value: isFavourite)
+            }
+        }
     }
 
     /// Full-bleed poster with title + release date overlaid on a scrim, like IMDb's hero
