@@ -8,8 +8,6 @@ struct MovieItemView: View {
     // IMDb brand yellow for accents
     private let imdbYellow = Color(red: 0.96, green: 0.77, blue: 0.09)
 
-    @State private var isFavourite = false
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -26,7 +24,7 @@ struct MovieItemView: View {
             } label: {
                 Image(systemName: favourites.isFavourite(movie) ? "heart.fill" : "heart")
                     .foregroundStyle(favourites.isFavourite(movie) ? imdbYellow : .white)
-                    .symbolEffect(.bounce, value: isFavourite)
+                    .symbolEffect(.bounce, value: favourites.isFavourite(movie))
             }
         }
     }
@@ -78,5 +76,7 @@ struct MovieItemView: View {
 }
 
 #Preview {
-    MovieItemView(movie: Movie.mockMovies[0], zoomNamespace: Namespace().wrappedValue, favourites: FavouriteViewModel())
+    let fav = FavouriteViewModel()
+    _ = fav.toggleFavourite(Movie.mockMovies[1])
+    MovieItemView(movie: Movie.mockMovies[0], zoomNamespace: Namespace().wrappedValue, favourites: fav)
 }

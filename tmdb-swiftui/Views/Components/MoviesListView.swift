@@ -3,8 +3,8 @@ import SwiftUI
 struct MoviesListView: View {
     let movies: [Movie]
     var loadMore: ((Movie) -> Void)?
-    let favourites:  Set<Int>
-
+    let favourites:  FavouriteViewModel
+    
     @Namespace private var zoomNamespace
 
     var body: some View {
@@ -35,6 +35,8 @@ struct MoviesListView: View {
 }
 
 #Preview {
-    MoviesListView(movies: Movie.mockMovies, favourites: [1])
+    let fav = FavouriteViewModel()
+    _ = fav.toggleFavourite(Movie.mockMovies[1])
+    MoviesListView(movies: Movie.mockMovies, favourites: fav)
 }
 
