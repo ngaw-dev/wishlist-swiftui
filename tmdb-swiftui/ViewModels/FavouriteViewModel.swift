@@ -2,7 +2,7 @@ import Foundation
 
 @Observable
 final class FavouriteViewModel {
-    private(set) var favouriteIds: Set<Int> = []
+    private(set) var favouriteMovies: Set<Movie> = []
     private let storageKey = "favouriteMovies"
     private(set) var error: Bool = false
 
@@ -11,25 +11,39 @@ final class FavouriteViewModel {
     }
 
     func isFavourite(_ movie: Movie) -> Bool {
-        favouriteIds.contains(movie.id)
+        favouriteMovies.contains(movie)
     }
 
     func toggleFavourite(_ movie: Movie) {
         if isFavourite(movie) {
-            favouriteIds.remove(movie.id)
+            favouriteMovies.remove(movie)
         } else {
-            favouriteIds.insert(movie.id)
+            favouriteMovies.insert(movie)
         }
 
         persist()
     }
 
     private func load() {
-        favouriteIds = Set(UserDefaults.standard.array(forKey: storageKey) as? [Int] ?? [])
-        print("DEBUG: \(favouriteIds)")
+        guard let data = UserDefaults.standard.data(forKey: storageKey) else {
+            return // Nothing saved yet; keep the empty set.
+        }
+        do {
+            favouriteMovies = try JSONDecoder().decode(Set<Movie>.self, from: data)
+        } catch {
+            self.error = true
+            print("error in loading \(error)")
+        }
+        print("DEBUG: \(favouriteMovies)")
     }
 
     private func persist() {
-        UserDefaults.standard.set(Array(favouriteIds), forKey: storageKey)
+        do {
+            let data = try JSONEncoder().encode(favouriteMovies)
+            UserDefaults.standard.set(data, forKey: storageKey)
+        } catch {
+            self.error = true
+            print("error in encoding \(error)")
+        }
     }
 }

@@ -13,14 +13,14 @@ struct FavouriteView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button("", systemImage: "arrow.up", action: { print("test") })
         }
-        if favourites.favouriteIds.isEmpty {
+        if favourites.favouriteMovies.isEmpty {
             Text("Nothing saved yet")
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             // IDs only for now: no stored Movie data, so resolve later via fetch-by-id
-            List(favourites.favouriteIds.sorted(), id: \.self) { id in
-                Text("\(id)")
+            List(favourites.favouriteMovies) { movie in
+                Text("\(movie.title)")
             }
         }
     }
