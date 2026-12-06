@@ -4,10 +4,17 @@ import SwiftUI
 /// IMDb-style row: poster on the left, title/date/overview on the right
 struct MovieRow: View {
     let movie: Movie
+    // When set, the poster becomes the zoom-transition source for MovieItemView's hero
+    var zoomNamespace: Namespace.ID?
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            poster
+            if let zoomNamespace {
+                poster
+                    .matchedTransitionSource(id: movie.id, in: zoomNamespace)
+            } else {
+                poster
+            }
             VStack(alignment: .leading, spacing: 4) {
                 Text(movie.title)
                     .font(.headline)

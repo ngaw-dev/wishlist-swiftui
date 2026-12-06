@@ -11,8 +11,7 @@ struct MoviesListView: View {
         NavigationStack {
             List(movies) { movie in
                 NavigationLink(value: movie) {
-                    MovieRow(movie: movie)
-                        .matchedTransitionSource(id: movie, in: zoomNamespace)
+                    MovieRow(movie: movie, zoomNamespace: zoomNamespace)
                     // Prefetch trigger: fires as the last row appears, before the
                     // user hits the bottom of the list.
                     .onAppear {

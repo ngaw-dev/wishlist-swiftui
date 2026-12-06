@@ -58,7 +58,7 @@ struct MovieItemView: View {
             }
             .padding()
         }
-        .navigationTransition(.zoom(sourceID: movie.title, in: zoomNamespace))
+                        .navigationTransition(.zoom(sourceID: movie.id, in: zoomNamespace))
     }
 
     /// IMDb-style "Storyline" section
