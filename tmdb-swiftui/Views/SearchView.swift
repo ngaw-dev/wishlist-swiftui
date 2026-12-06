@@ -4,6 +4,7 @@ import SwiftUI
 struct SearchView: View {
     @State private var searchServiceViewModel = SearchViewModel(service: SearchService())
     @State private var search: String = ""
+    @Namespace private var zoomNamespace
 
     var body: some View {
         VStack(spacing: 0) {
@@ -30,9 +31,31 @@ struct SearchView: View {
             }
             .padding(10)
             .background(.bar, in: .rect(cornerRadius: 10))
-
-            Spacer()
+            switch searchServiceViewModel.loadingState {
+            case .idle, .loading:
+                Spacer()
+                ProgressView()
+                Spacer()
+            case .empty:
+                Spacer()
+                Text("No results for “\(search)”")
+                    .foregroundStyle(.secondary)
+                Spacer()
+            case let .error(error):
+                Spacer()
+                ErrorView(error: error, retry: loadResults)
+                Spacer()
+            case let .loaded(results):
+                List(results) { movie in
+                    MovieRow(movie: movie, zoomNamespace: zoomNamespace)
+                }
+                .listStyle(.plain)
+            }
         }
+    }
+
+    private func loadResults() async {
+        await searchServiceViewModel.loadResults(searchTerm: search)
     }
 }
 
