@@ -28,6 +28,6 @@ struct FavouriteView: View {
 
 #Preview {
     var previewFavourites = FavouriteViewModel()
-    _ = previewFavourites.toggleFavourite(Movie.mockMovies[1])
+    previewFavourites.toggleFavourite(Movie.mockMovies[1])
     return FavouriteView()
 }

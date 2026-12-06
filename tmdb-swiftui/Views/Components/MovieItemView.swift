@@ -5,7 +5,7 @@ struct MovieItemView: View {
     var zoomNamespace: Namespace.ID
     let favourites: FavouriteViewModel
 
-    // IMDb brand yellow for accents
+    /// IMDb brand yellow for accents
     private let imdbYellow = Color(red: 0.96, green: 0.77, blue: 0.09)
 
     var body: some View {
@@ -76,7 +76,10 @@ struct MovieItemView: View {
 }
 
 #Preview {
-    var fav = FavouriteViewModel()
-    fav.toggleFavourite(Movie.mockMovies[1])
-    return MovieItemView(movie: Movie.mockMovies[0], zoomNamespace: Namespace().wrappedValue, favourites: fav)
+    let fav = FavouriteViewModel()
+    return MovieItemView(
+        movie: Movie.mockMovies[0],
+        zoomNamespace: Namespace().wrappedValue,
+        favourites: fav
+    )
 }
