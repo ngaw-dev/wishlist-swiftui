@@ -4,6 +4,8 @@ struct MoviesListView: View {
     let movies: [Movie]
     var loadMore: ((Movie) -> Void)?
 
+    @Namespace private var zoomNamespace
+
     var body: some View {
         NavigationStack {
             List(movies) { movie in
@@ -11,13 +13,10 @@ struct MoviesListView: View {
                     VStack(alignment: .leading) {
                         Text(movie.title)
                             .font(.headline)
+                            .matchedTransitionSource(id: movie, in: zoomNamespace)
                         Text(DateFormat.displayDate(movie.releaseDate))
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        //                Text("overview")
-                        //                Text("poster")
-                        //                Text("genreIds")
-                        //                Text("releaseDate")
                     }
                     // Prefetch trigger: fires as the last row appears, before the
                     // user hits the bottom of the list.
@@ -27,8 +26,8 @@ struct MoviesListView: View {
                 }
             }
             .navigationTitle("Movies")
-            .navigationDestination(for: Movie.self) {
-                movie in MovieItemView(movie: movie)
+            .navigationDestination(for: Movie.self) { movie in
+                MovieItemView(movie: movie, zoomNamespace: zoomNamespace)
             }
         }
     }
