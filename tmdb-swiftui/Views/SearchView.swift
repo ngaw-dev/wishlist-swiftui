@@ -2,6 +2,7 @@
 import SwiftUI
 
 struct SearchView: View {
+    @State private var searchServiceViewModel = SearchViewModel(service: SearchService())
     @State private var search: String = ""
 
     var body: some View {
@@ -14,7 +15,9 @@ struct SearchView: View {
                     .textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .onSubmit {
-                        // TODO: wire SearchViewModel.loadResults(searchTerm:) here
+                        Task {
+                            await searchServiceViewModel.loadResults(searchTerm: search)
+                        }
                     }
                 if !search.isEmpty {
                     Button {

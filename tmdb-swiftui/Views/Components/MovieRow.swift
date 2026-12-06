@@ -1,8 +1,8 @@
-// tmdb-swiftui/Views/Components/FavouriteMovieRow.swift
+// tmdb-swiftui/Views/Components/MovieRow.swift
 import SwiftUI
 
 /// IMDb-style row: poster on the left, title/date/overview on the right
-struct FavouriteMovieRow: View {
+struct MovieRow: View {
     let movie: Movie
 
     var body: some View {
@@ -36,7 +36,7 @@ struct FavouriteMovieRow: View {
 
 #Preview {
     List(Movie.mockMovies) { movie in
-        FavouriteMovieRow(movie: movie)
+        MovieRow(movie: movie)
     }
     .listStyle(.plain)
 }

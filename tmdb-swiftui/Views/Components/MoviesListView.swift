@@ -11,14 +11,8 @@ struct MoviesListView: View {
         NavigationStack {
             List(movies) { movie in
                 NavigationLink(value: movie) {
-                    VStack(alignment: .leading) {
-                        Text(movie.title)
-                            .font(.headline)
-                            .matchedTransitionSource(id: movie, in: zoomNamespace)
-                        Text(DateFormat.displayDate(movie.releaseDate))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    MovieRow(movie: movie)
+                        .matchedTransitionSource(id: movie, in: zoomNamespace)
                     // Prefetch trigger: fires as the last row appears, before the
                     // user hits the bottom of the list.
                     .onAppear {
