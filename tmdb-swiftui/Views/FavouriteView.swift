@@ -20,7 +20,9 @@ struct FavouriteView: View {
         } else {
             NavigationStack {
                 List(favourites.favouriteMovies) { movie in
-                    FavouriteMovieRow(movie: movie)
+                    NavigationLink(value: movie) {
+                        FavouriteMovieRow(movie: movie)
+                    }
                 }
                 .navigationDestination(for: Movie.self) { movie in
                     MovieItemView(movie: movie, zoomNamespace: zoomNamespace, favourites: favourites)
