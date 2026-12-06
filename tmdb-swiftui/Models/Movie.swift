@@ -20,7 +20,7 @@ extension Movie {
             id: 1,
             title: "Inception",
             overview: "A thief who steals corporate secrets through dream-sharing technology.",
-            posterPath: "/jsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+            posterPath: "/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
             releaseDate: "2010-07-16"
         ),
         Movie(

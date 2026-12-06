@@ -28,12 +28,8 @@ struct MoviesListView: View {
             }
             .navigationTitle("Movies")
             .navigationDestination(for: Movie.self) {
-                movie in
-                    VStack {
-                        Text(movie.title)
-                        Text(movie.posterPath)
-                    }
-                }
+                movie in MovieItemView(movie: movie)
+            }
         }
     }
 }
