@@ -35,8 +35,8 @@ struct MoviesListView: View {
 }
 
 #Preview {
-    let fav = FavouriteViewModel()
-    _ = fav.toggleFavourite(Movie.mockMovies[1])
-    MoviesListView(movies: Movie.mockMovies, favourites: fav)
+    var fav = FavouriteViewModel()
+    fav.toggleFavourite(Movie.mockMovies[1])
+    return MoviesListView(movies: Movie.mockMovies, favourites: fav)
 }
 

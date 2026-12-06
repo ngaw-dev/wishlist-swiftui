@@ -76,7 +76,7 @@ struct MovieItemView: View {
 }
 
 #Preview {
-    let fav = FavouriteViewModel()
-    _ = fav.toggleFavourite(Movie.mockMovies[1])
-    MovieItemView(movie: Movie.mockMovies[0], zoomNamespace: Namespace().wrappedValue, favourites: fav)
+    var fav = FavouriteViewModel()
+    fav.toggleFavourite(Movie.mockMovies[1])
+    return MovieItemView(movie: Movie.mockMovies[0], zoomNamespace: Namespace().wrappedValue, favourites: fav)
 }
